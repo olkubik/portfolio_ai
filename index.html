@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Портфолио | Ольга Кублик</title>
+  <meta name="description" content="Учебное портфолио с проектами, блогом, мини-игрой и формой обратной связи.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#home">Перейти к содержимому</a>
+  <header class="topbar">
+    <a class="brand" href="#home">OK</a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#home" data-route="home">Главная</a>
+      <a href="#projects" data-route="projects">Проекты</a>
+      <a href="#blog" data-route="blog">Блог</a>
+      <a href="#game" data-route="game">Игра</a>
+      <a href="#contacts" data-route="contacts">Контакты</a>
+    </nav>
+    <div class="top-actions">
+      <button class="ghost" id="backButton" type="button">Назад</button>
+      <button class="ghost" id="themeButton" type="button" aria-pressed="false">Тёмная</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page active" id="home" data-page="home">
+      <div class="hero">
+        <div class="hero-text">
+          <p class="eyebrow">Портфолио учебных работ</p>
+          <h1>Ольга Кублик</h1>
+          <p class="lead">3 курс, специальность «Информационные технологии в дизайне», факультет информационных технологий, Российский государственный педагогический университет им. А. И. Герцена.</p>
+          <p>Мне близко соединение дизайна, кода и генеративных инструментов: в этих курсах я пробовала превращать идеи в изображения, а затем в интерактивные страницы и приложения.</p>
+        </div>
+        <img class="avatar" src="assets/profile.png" alt="Аватар Ольги Кублик">
+      </div>
+    </section>
+
+    <section class="page" id="projects" data-page="projects">
+      <h2>Проекты</h2>
+      <div class="project-grid">
+        <article class="project-card">
+          <h3>Технологии Генеративного Дизайна</h3>
+          <img src="assets/project-tgd.jpg" alt="Сгенерированное изображение про технологии генеративного дизайна">
+        </article>
+        <article class="project-card">
+          <h3>Генеративная Разработка Графических приложений</h3>
+          <img src="assets/project-grgp.jpg" alt="Сгенерированное изображение про генеративную разработку графических приложений">
+        </article>
+        <article class="project-card">
+          <h3>ДЗ на Культурный Код</h3>
+          <img src="assets/project-culture.jpg" alt="Сгенерированное изображение про культурный код">
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="blog" data-page="blog">
+      <h2>Блог</h2>
+      <div class="blog-list">
+        <article>
+          <h3>Оцените формат курсов, стоит ли продолжать в том же духе?</h3>
+          <p>Хороший курс для знакомства с основами нейросетей. Однако действительно качественные и разнообразные возможности многих нейросетей доступны только в платных версиях, а задания в основном ориентированы на более простые модели, такие как Шедеврум и Kandinsky.</p>
+        </article>
+        <article>
+          <h3>Насколько понятны лекции, полезны ли доп. ссылки?</h3>
+          <p>Материал подан понятно и доступно. Лично я дополнительными ссылками почти не пользовалась.</p>
+        </article>
+        <article>
+          <h3>Достаточно ли сложны и интересны ДЗ?</h3>
+          <p>Задания были простого или среднего уровня сложности. В целом они понятные и доступные, но лично мне хотелось бы больше нестандартных или творческих задач.</p>
+        </article>
+        <article>
+          <h3>Какие из ПС наиболее полезны и будете ли их применять?</h3>
+          <p>Самыми полезными для меня оказались LLM для генерации кода, а также инструменты для генерации изображений и видео. Я уже использовала подобные технологии в работе, учебных задачах и личных проектах.</p>
+        </article>
+        <article>
+          <h3>Что в курсах было действительно хорошо, а что стоит изменить?</h3>
+          <p>Было бы интереснее делать не только отдельные генерации изображений или их оживление, а создавать более цельные проекты. Например, комиксы, короткие видеоролики или другие полноценные продукты.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="game" data-page="game">
+      <h2>Игра</h2>
+      <div class="game-layout">
+        <div class="game-panel">
+          <canvas id="gameCanvas" width="420" height="420" aria-label="Игра: поймай генеративные элементы"></canvas>
+          <div class="game-controls">
+            <button id="startGame" type="button">Старт</button>
+            <span id="score">Счёт: 0</span>
+          </div>
+        </div>
+        <div>
+          <h3>Поймай элементы</h3>
+          <p>Мини-игра создана на чистом JavaScript: нужно двигать платформу мышью или пальцем и ловить падающие элементы. Это встроенный интерактивный блок для страницы портфолио.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="contacts" data-page="contacts">
+      <h2>Контакты</h2>
+      <form class="contact-form" id="contactForm" novalidate>
+        <label for="name">Имя</label>
+        <input id="name" name="name" type="text" autocomplete="name" placeholder="Ваше имя">
+        <span class="error" id="nameError" aria-live="polite"></span>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com">
+        <span class="error" id="emailError" aria-live="polite"></span>
+
+        <label for="message">Сообщение</label>
+        <textarea id="message" name="message" rows="5" placeholder="Напишите сообщение"></textarea>
+        <span class="error" id="messageError" aria-live="polite"></span>
+
+        <button type="submit">Отправить</button>
+      </form>
+      <div class="toast" id="toast" role="status" aria-live="polite">Сообщение сохранено и отправлено</div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
